@@ -13,16 +13,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
-        with:
-          api-level: 35
-          build-tools: "35.0.0"
-      - name: Install CMake and platform-tools
+      - name: Build Debug APK
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "cmake;3.22.1" "platform-tools"
-      - name: Setup Gradle Wrapper & Build Debug APK
-        run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           gradle wrapper --gradle-version 8.9
           ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
